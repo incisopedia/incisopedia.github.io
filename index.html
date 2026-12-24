@@ -847,6 +847,7 @@ Object.assign(I,{
  minus:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg>'
 });
 const DR1='Prof. Dr. Fawaz Aswad',DR2='Dr. Mohammed A. Jabbar',DR3='Dr. Mutaz Omran Mosa',DR4='Dr. Lamis A. Al-Taee',DR5='أ.د. أنس فالح مهدي';
+const DR6='أ.د. مشرق فوزي',DR7='Prof. Dr. Ali Al-Bustani',DR8='Prof. Dr. Yassir Abdulkadhim Yassir',DR9='Prof. Dr. Dheaa Hussein Abd Awn',DR10='أ.د. محمد ناهض الربيعي';
 const HAND=[
  {id:'gen',sg:'all',ar:'مواضيع عامة',en:'General Topics',sort:'title',items:[{id:'cases-endo',sp:'cases',n:0,dr:'Incisopedia',t:'Clinical Cases in Endodontics'},{id:'gen-drugs',n:17,dr:'Incisopedia',t:'Drugs in Dentistry'},{id:'gen-angina',n:14,dr:'Incisopedia',t:'Angina & MI: Ischemic Heart Disease'}]},
  {id:'cb',sg:'5',ar:'كراون وبريدج',en:'Crown & Bridge',sort:'title',items:[
@@ -861,7 +862,20 @@ const HAND=[
   {id:'en-4-radiography',k:4,no:'4',n:9,dr:DR5,t:'Endodontic Radiography'},
   {id:'en-5-6-instruments',k:5,no:'5 + 6',n:72,dr:DR3,t:'Endodontic Instruments'},
   {id:'en-working-length',k:3,no:'3',n:5,dr:'',t:'Determination of Working Length'}]},
- {id:'om',sg:'5',ar:'طب الفم',en:'Oral Medicine',sort:'title',items:[
+ {id:'or',sg:'5',ar:'تقويم الأسنان',en:'Orthodontics',sort:'title',items:[
+  {id:'or-history',n:17,dr:DR6,t:'Orthodontics: History and Clinical Examination'},
+  {id:'or-occlusion',n:6,dr:DR7,t:'Occlusion'},
+  {id:'or-tmd',n:6,dr:DR7,t:'Temporomandibular Disorders (TMDs)'},
+  {id:'or-opg',n:8,dr:DR8,t:'Orthopantomogram (OPG)'},
+  {id:'or-ceph',n:15,dr:DR8,t:'Lateral Cephalometrics'},
+  {id:'or-photo',n:12,dr:DR9,t:'Photography and Three Dimensional Imaging'},
+  {id:'or-models',n:7,dr:DR9,t:'Study Models'},
+  {id:'or-space',n:13,dr:DR8,t:'Space Analysis'},
+  {id:'or-plan',n:9,dr:DR10,t:'Treatment Planning'},
+  {id:'or-indices',n:13,dr:DR8,t:'Orthodontic Indices'},
+  {id:'or-medcomp',n:9,dr:DR10,t:'Orthodontic Treatment for Medically Compromised Patients'},
+  {id:'or-serial',n:11,dr:DR6,t:'Serial Extraction'}]},
+{id:'om',sg:'5',ar:'طب الفم',en:'Oral Medicine',sort:'title',items:[
   {id:'om-intro',n:10,dr:DR1,t:'Introduction of the Oral Medicine'},
   {id:'om-exam-extraoral',n:16,dr:DR1,t:'The Examination of the Patient (Part 1)'},
   {id:'om-exam-lymph',n:14,dr:DR1,t:'The Examination of the Patient (Part 2)'},
@@ -1347,18 +1361,30 @@ function drawCard(c,P,info){
  x.direction='ltr';x.font='700 34px '+FL;x.fillStyle='#8fd3f5';x.fillText('t.me/incisopedia  ·  incisopedia.github.io',cx,fy+102);
  x.restore();
 }
-function drawBack(c){
+let LOGOIM=null;
+function loadLogo(){
+ if(LOGOIM)return LOGOIM;
+ return LOGOIM=Promise.all(SPR.s.map(p=>new Promise(res=>{const im=new Image();im.onload=()=>res({p,im});im.onerror=()=>res(null);im.src=p.s}))).then(a=>a.filter(Boolean));
+}
+function drawBack(c,L){
  const W=1080,H=1350,x=c.getContext('2d');x.clearRect(0,0,W,H);
  const bg=x.createLinearGradient(0,0,W,H);bg.addColorStop(0,'#061923');bg.addColorStop(.55,'#0e3a52');bg.addColorStop(1,'#1f6f9c');x.fillStyle=bg;x.fillRect(0,0,W,H);
- let r=x.createRadialGradient(W/2,470,10,W/2,470,620);r.addColorStop(0,'rgba(99,181,224,.42)');r.addColorStop(1,'rgba(99,181,224,0)');x.fillStyle=r;x.fillRect(0,0,W,H);
+ let r=x.createRadialGradient(W/2,520,10,W/2,520,640);r.addColorStop(0,'rgba(99,181,224,.45)');r.addColorStop(1,'rgba(99,181,224,0)');x.fillStyle=r;x.fillRect(0,0,W,H);
  x.fillStyle='rgba(255,255,255,.05)';for(let i=0;i<14;i++)for(let j=0;j<18;j++){x.beginPath();x.arc(40+i*80,40+j*80,2.4,0,7);x.fill()}
- const F='Tajawal, "Segoe UI", Tahoma, sans-serif',FL='Inter, Sora, "Segoe UI", Arial, sans-serif',tp=toothPath();
- if(tp){x.save();x.translate(W/2-12*15,470-12*15-10);x.scale(15,15);x.shadowColor='rgba(99,181,224,.8)';x.shadowBlur=60;x.strokeStyle='#bfe6fa';x.lineWidth=1.3;x.lineJoin='round';x.stroke(tp);x.restore()}
- x.textAlign='center';x.textBaseline='middle';x.direction='ltr';x.fillStyle='#fff';x.font='800 120px '+FL;x.fillText('Incisopedia',W/2,800);
- x.direction='rtl';x.font='600 44px '+F;x.fillStyle='rgba(255,255,255,.82)';x.fillText('أسئلة وزارية وملازم لطلبة طب الأسنان',W/2,905);
- x.font='700 52px '+F;x.fillStyle='#8fd3f5';x.fillText('﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾',W/2,1030);
- x.fillStyle='rgba(255,255,255,.12)';x.fillRect(76,1130,W-152,2);
- x.direction='ltr';x.font='700 38px '+FL;x.fillStyle='#fff';x.fillText('t.me/incisopedia',W/2,1200);x.fillStyle='rgba(255,255,255,.7)';x.font='600 32px '+FL;x.fillText('incisopedia.github.io',W/2,1256);
+ const F='Tajawal, "Segoe UI", Tahoma, sans-serif',FL='Inter, Sora, "Segoe UI", Arial, sans-serif';
+ // لوحة فاتحة تحمل الشعار الأصلي بألوانه
+ const px=90,py=150,pw=W-180,ph=720;
+ x.save();x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=50;x.shadowOffsetY=18;x.fillStyle='#f4f9fd';x.beginPath();x.roundRect(px,py,pw,ph,56);x.fill();x.restore();
+ const g=x.createLinearGradient(px,py,px,py+ph);g.addColorStop(0,'rgba(255,255,255,.9)');g.addColorStop(1,'rgba(214,233,246,.6)');x.fillStyle=g;x.beginPath();x.roundRect(px,py,pw,ph,56);x.fill();
+ if(L&&L.length){
+  const sc=Math.min((pw-90)/SPR.W,(ph-90)/SPR.H),ox=px+(pw-SPR.W*sc)/2,oy=py+(ph-SPR.H*sc)/2;
+  L.forEach(({p,im})=>x.drawImage(im,ox+p.x*sc,oy+p.y*sc,p.w*sc,im.naturalHeight/im.naturalWidth*p.w*sc));
+ }
+ x.textAlign='center';x.textBaseline='middle';x.direction='rtl';
+ x.font='600 46px '+F;x.fillStyle='rgba(255,255,255,.88)';x.fillText('أسئلة وزارية وملازم لطلبة طب الأسنان',W/2,975);
+ x.font='700 54px '+F;x.fillStyle='#8fd3f5';x.fillText('﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾',W/2,1075);
+ x.fillStyle='rgba(255,255,255,.14)';x.fillRect(76,1160,W-152,2);
+ x.direction='ltr';x.font='700 38px '+FL;x.fillStyle='#fff';x.fillText('t.me/incisopedia',W/2,1220);x.fillStyle='rgba(255,255,255,.7)';x.font='600 32px '+FL;x.fillText('incisopedia.github.io',W/2,1272);
 }
 function cardInfo(){
  const r=run,total=r.qs.length,ok=r.qs.filter((q,i)=>r.ans[i]===q.a).length,mark=Math.round(ok/total*1000)/10,[gl,pass]=grade(mark);
@@ -1384,7 +1410,7 @@ async function shareCard(){
   el('p',{class:'shh'},(info.pass?g('شاركها وخلي زملاءك يتحدونك!','شاركيها وخلي زميلاتك يتحدونك!'):'شارك التحدي مع زملائك')+' · اسحب البطاقة لتدويرها'),
   el('div',{class:'shb'},el('button',{class:'prim',on:{click:share}},ico('share'),'مشاركة'),el('button',{on:{click:save}},ico('dl'),'حفظ كصورة')));
  document.body.append(ov);
- let raf=0,raf2=0,raf3=0,t0=performance.now();drawBack(bk);
+ let raf=0,raf2=0,raf3=0,t0=performance.now();drawBack(bk);loadLogo().then(L=>{if(ov.isConnected)drawBack(bk,L)});
  const frame=t=>{const p=reduce?1:Math.min(1,(t-t0)/2200);drawCard(cv,p,info);if(p<1)raf=requestAnimationFrame(frame)};
  raf=requestAnimationFrame(frame);
  // دوران 360° بالسحب مع قصور ذاتي، ويثبت على أقرب وجه
